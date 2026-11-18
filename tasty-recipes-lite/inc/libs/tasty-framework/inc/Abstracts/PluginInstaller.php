@@ -438,15 +438,24 @@ abstract class PluginInstaller {
 	 * @return void
 	 */
 	public function deactivate_plugin() {
-		if ( ! current_user_can( 'deactivate_plugins' ) ) {
+		$plugin_file = $this->get_plugin_file();
+
+		if ( ! current_user_can( 'deactivate_plugin', $plugin_file ) ) {
 			return;
 		}
 
-		deactivate_plugins(
-			array(
-				$this->get_plugin_file(),
-			)
-		);
+		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+			include_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$network_wide = is_multisite() && is_plugin_active_for_network( $plugin_file );
+
+		// Mirror core plugins.php: only users who can manage network plugins may change network-wide state.
+		if ( $network_wide && ! current_user_can( 'manage_network_plugins' ) ) {
+			return;
+		}
+
+		deactivate_plugins( array( $plugin_file ), false, $network_wide );
 	}
 
 	/**

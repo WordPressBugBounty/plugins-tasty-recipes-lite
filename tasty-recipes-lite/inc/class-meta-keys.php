@@ -44,6 +44,17 @@ final class Meta_Keys {
 	public const NUTRIFOX_ERROR = 'nutrifox_error';
 
 	/**
+	 * Nutrifox sync state for recipes built in Nutrifox from the recipe.
+	 *
+	 * Stores array( 'hash' => string ); its presence means the label syncs on save.
+	 *
+	 * @since 1.2.12
+	 *
+	 * @var string
+	 */
+	public const NUTRIFOX_SYNC = '_tasty_recipes_nutrifox_sync';
+
+	/**
 	 * Cached video URL provider response meta.
 	 *
 	 * @since 1.2.7
@@ -132,6 +143,15 @@ final class Meta_Keys {
 	 * @var string
 	 */
 	public const RATING_COMMENT_HASH = 'tasty-recipes-comment-hash';
+
+	/**
+	 * Comment meta on a held rated comment with the ID of the earlier comment it replaces once approved.
+	 *
+	 * @since 1.2.12
+	 *
+	 * @var string
+	 */
+	public const RATING_REPLACES_COMMENT = 'tasty-recipes-replaces-comment';
 
 	/**
 	 * Imported Create ratings post meta.
