@@ -2,40 +2,40 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tasty Recipes Lite 1.2.12\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tasty-recipes-lite\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T08:07:36+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-16T15:44:48+00:00\n"
+"Project-Id-Version: Tasty Recipes Lite 1.2.13\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tasty-recipes-lite\n"
 "X-Domain: tasty-recipes-lite\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: tasty-recipes.php
+#: tasty-recipes.php:3
 msgid "Tasty Recipes Lite"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: tasty-recipes.php
+#: tasty-recipes.php:4
 msgid "https://www.wptasty.com/tasty-recipes"
 msgstr ""
 
 #. Description of the plugin
-#: tasty-recipes.php
+#: tasty-recipes.php:5
 msgid "Tasty Recipes is the easiest way to publish recipes on your WordPress blog."
 msgstr ""
 
 #. Author of the plugin
-#: tasty-recipes.php
+#: tasty-recipes.php:6
 msgid "WP Tasty Recipes Team"
 msgstr ""
 
 #. Author URI of the plugin
-#: tasty-recipes.php
+#: tasty-recipes.php:7
 msgid "https://www.wptasty.com"
 msgstr ""
 
@@ -69,7 +69,8 @@ msgstr ""
 
 #: inc/class-admin.php:288
 #: inc/class-admin.php:305
-#: assets/block-editor/recipeBlock/Recipe.jsx:83
+#: assets/block-editor/recipeBlock/Recipe.jsx:96
+#: assets/block-editor/recipeBlock/Recipe.jsx:107
 msgid "Edit Tasty Recipe"
 msgstr ""
 
@@ -378,7 +379,7 @@ msgid "Unknown error converting recipe."
 msgstr ""
 
 #: inc/class-editor.php:423
-#: inc/class-ratings.php:866
+#: inc/class-ratings.php:902
 msgid "Invalid request"
 msgstr ""
 
@@ -421,70 +422,82 @@ msgstr ""
 msgid "WP Tasty"
 msgstr ""
 
-#: inc/class-quick-links.php:408
+#: inc/class-quick-links.php:410
 msgid "Jump to Recipe"
 msgstr ""
 
-#: inc/class-quick-links.php:409
+#: inc/class-quick-links.php:411
 #: templates/buttons/print.php:32
 msgid "Print Recipe"
 msgstr ""
 
-#: inc/class-quick-links.php:410
+#: inc/class-quick-links.php:412
 msgid "Leave a Review"
 msgstr ""
 
-#: inc/class-quick-links.php:411
+#: inc/class-quick-links.php:413
 msgid "Trust With Google"
+msgstr ""
+
+#. translators: %s: The visible link text, for example "Print Recipe".
+#: inc/class-quick-links.php:437
+#, php-format
+msgid "%s (opens in a new tab)"
 msgstr ""
 
 #: inc/class-ratings.php:425
 msgid "Recipe rating"
 msgstr ""
 
-#: inc/class-ratings.php:896
-#: inc/class-ratings.php:985
+#. translators: %s: The rating value, for example 4.5.
+#: inc/class-ratings.php:499
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: inc/class-ratings.php:932
+#: inc/class-ratings.php:1021
 msgid "Something went wrong. Your rating was not saved."
 msgstr ""
 
-#: inc/class-ratings.php:958
+#: inc/class-ratings.php:994
 msgid "Anonymous"
 msgstr ""
 
-#: inc/class-ratings.php:999
+#: inc/class-ratings.php:1035
 msgid "Thanks. Your rating will appear after it is approved."
 msgstr ""
 
-#: inc/class-ratings.php:1173
+#: inc/class-ratings.php:1209
 msgid "Thank you for rating!"
 msgstr ""
 
-#: inc/class-ratings.php:1178
+#: inc/class-ratings.php:1214
 msgid "Update comment"
 msgstr ""
 
-#: inc/class-ratings.php:1223
+#: inc/class-ratings.php:1259
 msgid "To leave a rating, please share your feedback."
 msgstr ""
 
 #. translators: %1$d star rating.
-#: inc/class-ratings.php:1228
+#: inc/class-ratings.php:1264
 #, php-format
 msgid "To leave a %1$d-star rating, please share your feedback."
 msgstr ""
 
 #. translators: %1$d star rating.
-#: inc/class-ratings.php:1245
+#: inc/class-ratings.php:1281
 #, php-format
 msgid "Rating updated to %1$d stars!"
 msgstr ""
 
-#: inc/class-ratings.php:1258
+#: inc/class-ratings.php:1294
 msgid "Leave a comment"
 msgstr ""
 
 #. translators: Ratings from number of reviews.
-#: inc/class-ratings.php:1315
+#: inc/class-ratings.php:1351
 #, php-format
 msgid "%1$s from %2$s review"
 msgid_plural "%1$s from %2$s reviews"
@@ -540,14 +553,14 @@ msgid "Diet"
 msgstr ""
 
 #: inc/class-recipe-explorer.php:253
-#: inc/class-shortcodes.php:603
+#: inc/class-shortcodes.php:651
 #: assets/js/recipe-explorer/components/FiltersForm.jsx:219
 #: assets/recipe-editor/components/RecipeForm.jsx:416
 msgid "Author"
 msgstr ""
 
 #: inc/class-recipe-explorer.php:255
-#: assets/js/recipe-explorer/explorerPage.js:125
+#: assets/js/recipe-explorer/explorerPage.js:129
 msgid "Columns"
 msgstr ""
 
@@ -666,17 +679,17 @@ msgstr ""
 msgid "Settings saved"
 msgstr ""
 
-#: inc/class-shortcodes.php:264
+#: inc/class-shortcodes.php:312
 #: templates/recipe-print-controls.php:23
 #: assets/settings/tabs/Settings.jsx:34
 msgid "Print"
 msgstr ""
 
-#: inc/class-shortcodes.php:511
+#: inc/class-shortcodes.php:559
 msgid "No reviews"
 msgstr ""
 
-#: inc/class-shortcodes.php:842
+#: inc/class-shortcodes.php:890
 msgid "Recipe Card powered by"
 msgstr ""
 
@@ -913,13 +926,24 @@ msgstr ""
 
 #: inc/libs/tasty-framework/inc/Admin/Menu.php:101
 #: inc/libs/tasty-framework/inc/Admin/Menu.php:106
-#: inc/libs/tasty-framework/inc/Admin/Menu.php:285
+#: inc/libs/tasty-framework/inc/Admin/Menu.php:320
 msgid "Dashboard"
 msgstr ""
 
 #: inc/libs/tasty-framework/inc/Admin/Menu.php:138
 #: inc/libs/tasty-framework/inc/Admin/Pages/Dashboard.php:496
 msgid "Upgrade"
+msgstr ""
+
+#: inc/libs/tasty-framework/inc/Admin/Menu.php:392
+#: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:14
+#: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:89
+#: assets/js/recipe-explorer/components/MessageModal.jsx:10
+msgid "Close"
+msgstr ""
+
+#: inc/libs/tasty-framework/inc/Admin/Menu.php:393
+msgid "Dismiss notification"
 msgstr ""
 
 #: inc/libs/tasty-framework/inc/Admin/Pages/Dashboard.php:90
@@ -1107,17 +1131,13 @@ msgstr ""
 msgid "Thanks for choosing WP Tasty. Enjoy!"
 msgstr ""
 
+#: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:80
 #: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:81
 msgid "Download Plugin"
 msgstr ""
 
-#: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:86
+#: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:85
 msgid "Activate Plugin"
-msgstr ""
-
-#: inc/libs/tasty-framework/templates/Admin/dashboard-modal.php:90
-#: assets/js/recipe-explorer/components/MessageModal.jsx:10
-msgid "Close"
 msgstr ""
 
 #: inc/libs/tasty-framework/templates/Admin/dashboard.php:19
@@ -1128,17 +1148,27 @@ msgstr ""
 msgid "Refresh the page in 1 minute. If the problem continues, please reach out to support."
 msgstr ""
 
-#: inc/libs/tasty-framework/templates/Admin/dashboard.php:121
+#. translators: %s: plugin name.
+#: inc/libs/tasty-framework/templates/Admin/dashboard.php:94
+#, php-format
+msgid "More actions for %s"
+msgstr ""
+
+#: inc/libs/tasty-framework/templates/Admin/dashboard.php:128
 msgid "all access"
 msgstr ""
 
-#: inc/libs/tasty-framework/templates/Admin/dashboard.php:124
+#: inc/libs/tasty-framework/templates/Admin/dashboard.php:131
 #: templates/about.php:76
 msgid "Save"
 msgstr ""
 
-#: inc/libs/tasty-framework/templates/Admin/header.php:28
+#: inc/libs/tasty-framework/templates/Admin/header.php:29
 msgid "Support & Documentation"
+msgstr ""
+
+#: inc/libs/tasty-framework/templates/Admin/header.php:30
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: inc/libs/tasty-framework/templates/Admin/inbox-banner.php:16
@@ -1158,10 +1188,6 @@ msgstr ""
 
 #: inc/libs/tasty-framework/templates/Admin/inbox.php:25
 msgid "Dismissed"
-msgstr ""
-
-#: inc/libs/tasty-framework/templates/Admin/inbox.php:39
-msgid "No messages"
 msgstr ""
 
 #: inc/libs/tasty-framework/templates/Admin/inbox.php:40
@@ -1504,8 +1530,12 @@ msgstr ""
 msgid "Conversion options for the following products will not be shown:"
 msgstr ""
 
+#: templates/parts/ratings.php:15
+msgid "Rate this recipe"
+msgstr ""
+
 #. translators: The aria label for a specific star rating.
-#: templates/parts/ratings.php:24
+#: templates/parts/ratings.php:28
 #, php-format
 msgid "Rate this recipe %d star"
 msgid_plural "Rate this recipe %d stars"
@@ -1513,7 +1543,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: The number of stars.
-#: templates/parts/ratings.php:52
+#: templates/parts/ratings.php:34
 #, php-format
 msgid "%d Star"
 msgid_plural "%d Stars"
@@ -1539,6 +1569,10 @@ msgstr ""
 #: templates/recipe-editor.php:28
 #: assets/recipe-editor/components/RecipeForm.jsx:127
 msgid "Update Recipe"
+msgstr ""
+
+#: templates/recipe-print-controls.php:13
+msgid "Print options"
 msgstr ""
 
 #: templates/recipe-print-controls.php:26
@@ -1569,27 +1603,27 @@ msgstr ""
 msgid "Looks like you're using a custom recipe card template. To enable design customization options, you'll need to remove the custom tasty-recipes.php file from your theme folder."
 msgstr ""
 
-#: assets/block-editor/recipeBlock/Recipe.jsx:37
+#: assets/block-editor/recipeBlock/Recipe.jsx:50
 msgid "This is a non-food recipe (craft, cleaning product, etc)"
 msgstr ""
 
-#: assets/block-editor/recipeBlock/Recipe.jsx:51
+#: assets/block-editor/recipeBlock/Recipe.jsx:64
 msgid "Disable unit conversion for this recipe"
 msgstr ""
 
-#: assets/block-editor/recipeBlock/Recipe.jsx:65
+#: assets/block-editor/recipeBlock/Recipe.jsx:78
 msgid "Disable scaling for this recipe"
 msgstr ""
 
-#: assets/block-editor/recipeBlock/Recipe.jsx:104
+#: assets/block-editor/recipeBlock/Recipe.jsx:118
 msgid "Select Recipe"
 msgstr ""
 
-#: assets/block-editor/recipeBlock/Recipe.jsx:118
+#: assets/block-editor/recipeBlock/Recipe.jsx:132
 msgid "Recipe options"
 msgstr ""
 
-#: assets/block-editor/recipeBlock/Recipe.jsx:125
+#: assets/block-editor/recipeBlock/Recipe.jsx:139
 msgid "Override author link"
 msgstr ""
 
@@ -1767,10 +1801,15 @@ msgid "Start typing to search…"
 msgstr ""
 
 #: assets/js/recipe-explorer/explorerPage.js:113
+#: assets/js/recipe-explorer/explorerPage.js:117
 msgid "Search recipes"
 msgstr ""
 
-#: assets/js/recipe-explorer/explorerPage.js:159
+#: assets/js/recipe-explorer/explorerPage.js:138
+msgid "Choose columns"
+msgstr ""
+
+#: assets/js/recipe-explorer/explorerPage.js:170
 msgid "Not available on Lite plan"
 msgstr ""
 
@@ -1870,11 +1909,11 @@ msgstr ""
 msgid "kcal"
 msgstr ""
 
-#: assets/recipe-editor/components/FieldGroup.jsx:305
+#: assets/recipe-editor/components/FieldGroup.jsx:313
 msgid "Additional Time Label"
 msgstr ""
 
-#: assets/recipe-editor/components/FieldGroup.jsx:321
+#: assets/recipe-editor/components/FieldGroup.jsx:329
 msgid "Additional Time Value"
 msgstr ""
 
@@ -2023,12 +2062,12 @@ msgid "Nutrifox could not be disconnected. Please try again."
 msgstr ""
 
 #: assets/recipe-editor/components/recipe-row-list/bulk/BulkEditPanel.jsx:37
-#: assets/recipe-editor/components/recipe-row-list/row/RecipeRow.jsx:236
+#: assets/recipe-editor/components/recipe-row-list/row/RecipeRow.jsx:238
 msgid "Edit image"
 msgstr ""
 
 #: assets/recipe-editor/components/recipe-row-list/bulk/BulkEditPanel.jsx:38
-#: assets/recipe-editor/components/recipe-row-list/row/RecipeRow.jsx:247
+#: assets/recipe-editor/components/recipe-row-list/row/RecipeRow.jsx:249
 msgid "Remove image"
 msgstr ""
 
@@ -2085,19 +2124,37 @@ msgstr ""
 msgid "Insert link"
 msgstr ""
 
-#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:31
+#. translators: %d: instruction number.
+#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:17
+#, js-format
+msgid "Instruction %d"
+msgstr ""
+
+#. translators: %d: ingredient number.
+#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:21
+#, js-format
+msgid "Ingredient %d"
+msgstr ""
+
+#. translators: %d: section title number.
+#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:34
+#, js-format
+msgid "Section title %d"
+msgstr ""
+
+#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:61
 msgid "For the …"
 msgstr ""
 
-#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:36
+#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:66
 msgid "Add Step"
 msgstr ""
 
-#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:37
+#: assets/recipe-editor/components/recipe-row-list/RecipeRowList.jsx:67
 msgid "Add Ingredient"
 msgstr ""
 
-#: assets/recipe-editor/components/recipe-row-list/row/RecipeRow.jsx:216
+#: assets/recipe-editor/components/recipe-row-list/row/RecipeRow.jsx:218
 msgid "Drag to reorder"
 msgstr ""
 
@@ -2360,8 +2417,16 @@ msgstr ""
 msgid "Template"
 msgstr ""
 
+#: assets/settings/partials/TemplateSelector.jsx:64
+msgid "Previous template"
+msgstr ""
+
+#: assets/settings/partials/TemplateSelector.jsx:102
+msgid "Next template"
+msgstr ""
+
 #. translators: %d is the variation number
-#: assets/settings/partials/TemplateSelector.jsx:138
+#: assets/settings/partials/TemplateSelector.jsx:147
 #, js-format
 msgid "Variation %d"
 msgstr ""

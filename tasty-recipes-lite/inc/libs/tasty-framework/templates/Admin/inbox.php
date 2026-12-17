@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			} else {
 				?>
 				<div class="tasty-framework-inbox-empty">
-					<img src="<?php echo esc_url( Tasty\Framework\Main::plugin_url( 'assets/images/icon-cross-bell.svg' ) ); ?>" alt="<?php esc_attr_e( 'No messages', 'tasty-recipes-lite' ); ?>" />
+					<img src="<?php echo esc_url( Tasty\Framework\Main::plugin_url( 'assets/images/icon-cross-bell.svg' ) ); ?>" alt="" />
 					<p><strong><?php esc_html_e( 'You don\'t have any messages', 'tasty-recipes-lite' ); ?></strong></p>
 					<p>
 						<?php esc_html_e( 'Good news! No notifications at the moment.', 'tasty-recipes-lite' ); ?>

@@ -4,7 +4,7 @@ Tags: recipe, recipe card, recipe maker, food blogging, schema
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.12
+Stable tag: 1.2.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,6 +216,11 @@ The Tasty Recipes plugin installs much like any other WordPress plugin.
 With Tasty Recipes, there aren't any confusing settings to configure or customizations you need to worry about. Share your favorite recipes with the world!
 
 == Changelog ==
+= 1.2.13 (December 16, 2026) =
+* Enhancement: Keyboard and screen reader access is improved for ratings, print controls, and the recipe editor
+* Enhancement: Recipe card customization styles are built from an allow-list of CSS properties
+* Fix: Converted recipe fields are decoded before sanitizing, so escaped characters are kept correctly
+
 = 1.2.12 (November 18, 2026) =
 * New: Connect Nutrifox from the Settings page and the recipe editor, and build nutrition labels from the recipe modal
 * Enhancement: Ratings are limited to 1-5 stars, quick ratings are tied to the browser, and a replaced rating only changes once the new one is approved

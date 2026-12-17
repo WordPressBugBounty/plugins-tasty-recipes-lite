@@ -1,6 +1,8 @@
 import { FormField } from './FormField';
 import Select from 'react-select';
 
+const getSelectInputId = ( id ) => ( id ? `${ id }-input` : undefined );
+
 export const SelectInput = ( {
 	id,
 	label,
@@ -23,10 +25,13 @@ export const SelectInput = ( {
 	];
 
 	const value = options.filter( ( option ) => option.selected );
+	const inputId = getSelectInputId( id );
 
 	const selectElement = (
 		<Select
 			id={ id }
+			inputId={ inputId }
+			aria-label={ grouped ? label : undefined }
 			name={ name }
 			options={ customOptions }
 			value={ value }
@@ -72,7 +77,7 @@ export const SelectInput = ( {
 	if ( ! grouped ) {
 		return (
 			<FormField
-				id={ id }
+				id={ inputId }
 				label={ label }
 				helper={ helper }
 				onClick={ onClick }

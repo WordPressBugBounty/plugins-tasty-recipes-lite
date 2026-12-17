@@ -138,16 +138,51 @@ class Menu {
 		$submenu_label = $sales_client->get_best_sale_value( 'menu_cta_text' ) ?? __( 'Upgrade', 'tasty-recipes-lite' );
 		$submenu_label = '<span class="wpt-upgrade-submenu">' . esc_html( $submenu_label ) . '</span>';
 
+		global $submenu;
+		//phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$submenu['tasty'][] = array( $submenu_label, 'manage_options', $this->get_upsell_menu_url() );
+	}
+
+	/**
+	 * Get the escaped URL for the upsell submenu item.
+	 *
+	 * @since x.x
+	 *
+	 * @return string
+	 */
+	private function get_upsell_menu_url() {
 		$utm_params = array(
 			'utm_medium'  => 'menu',
 			'utm_content' => 'submenu',
 		);
-		$menu_url   = $sales_client->get_best_sale_value( 'menu_cta_link' );
-		$menu_url   = $menu_url ? Url::add_missing_utm_params( $menu_url, $utm_params ) : Url::add_utm_params( $this->is_lite_only() ? 'lite-upgrade' : 'pricing', $utm_params );
 
-		global $submenu;
-		//phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$submenu['tasty'][] = array( $submenu_label, 'manage_options', $menu_url );
+		// WordPress prints direct-URL submenu slugs without escaping, so escape the remote URL here.
+		$sale_url = SalesAPIClient::instance()->get_best_sale_value( 'menu_cta_link' );
+		if ( $this->is_absolute_http_url( $sale_url ) ) {
+			return esc_url( Url::add_missing_utm_params( $sale_url, $utm_params ), array( 'http', 'https' ) );
+		}
+
+		return esc_url( Url::add_utm_params( $this->is_lite_only() ? 'lite-upgrade' : 'pricing', $utm_params ) );
+	}
+
+	/**
+	 * Check if a value is an absolute http(s) URL with a host.
+	 *
+	 * @since x.x
+	 *
+	 * @param mixed $url Value to check.
+	 *
+	 * @return bool
+	 */
+	private function is_absolute_http_url( $url ) {
+		if ( ! is_string( $url ) ) {
+			return false;
+		}
+
+		$scheme = wp_parse_url( $url, PHP_URL_SCHEME );
+		$host   = wp_parse_url( $url, PHP_URL_HOST );
+
+		return in_array( strtolower( (string) $scheme ), array( 'http', 'https' ), true ) && ! empty( $host );
 	}
 
 	/**
@@ -350,6 +385,14 @@ class Menu {
 		wp_enqueue_style( 'tasty-framework-admin-menu-css', TASTY_FRAMEWORK_URL_ASSETS_STYLES . '/admin-menu.css', array(), TASTY_FRAMEWORK_VERSION );
 
 		wp_enqueue_script( 'tasty-framework-global', TASTY_FRAMEWORK_URL_ASSETS_SCRIPTS . '/global.js', array(), TASTY_FRAMEWORK_VERSION, true );
+		wp_localize_script(
+			'tasty-framework-global',
+			'tasty_framework_i18n',
+			array(
+				'close'         => __( 'Close', 'tasty-recipes-lite' ),
+				'dismiss_alert' => __( 'Dismiss notification', 'tasty-recipes-lite' ),
+			)
+		);
 
 		if ( ! Url::is_wpt_page() ) {
 			return;

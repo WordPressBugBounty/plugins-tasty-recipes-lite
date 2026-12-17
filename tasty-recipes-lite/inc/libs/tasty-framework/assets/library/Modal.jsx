@@ -1,10 +1,79 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable jsx-a11y/anchor-has-content */
-import { useRef, useEffect, useCallback } from '@wordpress/element';
+import { useRef, useEffect, useCallback, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+
+const FOCUSABLE_SELECTOR = [
+	'a[href]',
+	'area[href]',
+	'button:not([disabled])',
+	'input:not([disabled]):not([type="hidden"])',
+	'select:not([disabled])',
+	'textarea:not([disabled])',
+	'iframe',
+	'[contenteditable="true"]',
+	'[tabindex]:not([tabindex="-1"])',
+].join( ',' );
+
+let modalTitleCounter = 0;
+
+const getFocusableElements = ( container ) =>
+	[ ...container.querySelectorAll( FOCUSABLE_SELECTOR ) ].filter(
+		( element ) => element.getClientRects().length > 0
+	);
+
+const trapTabKey = ( event, container ) => {
+	const focusable = getFocusableElements( container );
+
+	if ( focusable.length === 0 ) {
+		event.preventDefault();
+		container.focus();
+		return;
+	}
+
+	const first = focusable[ 0 ];
+	const last = focusable[ focusable.length - 1 ];
+	const active = container.ownerDocument.activeElement;
+	const isOutside = ! container.contains( active );
+
+	if (
+		event.shiftKey &&
+		( active === first || active === container || isOutside )
+	) {
+		event.preventDefault();
+		last.focus();
+	} else if ( ! event.shiftKey && ( active === last || isOutside ) ) {
+		event.preventDefault();
+		first.focus();
+	}
+};
+
+const useDialogFocus = ( open, containerRef ) => {
+	useEffect( () => {
+		if ( ! open || ! containerRef.current ) {
+			return;
+		}
+
+		const container = containerRef.current;
+		const previouslyFocused = container.ownerDocument.activeElement;
+		const [ firstFocusable ] = getFocusableElements( container );
+
+		( firstFocusable ?? container ).focus();
+
+		return () => {
+			if ( previouslyFocused && previouslyFocused.isConnected ) {
+				previouslyFocused.focus();
+			}
+		};
+	}, [ open, containerRef ] );
+};
 
 export const Modal = ( { modalData, closeModal, children } ) => {
 	const { open, title, subtitle, id, xClickCallback } = modalData;
 	const modalRef = useRef( null );
+	const [ titleId ] = useState(
+		() => `tasty-framework-modal-title-${ ++modalTitleCounter }`
+	);
+
+	useDialogFocus( open, modalRef );
 
 	useEffect( () => {
 		document.body.style.overflow = open ? 'hidden' : '';
@@ -24,21 +93,26 @@ export const Modal = ( { modalData, closeModal, children } ) => {
 			}
 		};
 
-		const handleEscKey = ( event ) => {
+		const handleKeyDown = ( event ) => {
 			if ( event.key === 'Escape' ) {
 				closeModal();
+				return;
+			}
+
+			if ( event.key === 'Tab' && modalRef.current ) {
+				trapTabKey( event, modalRef.current );
 			}
 		};
 
 		if ( open ) {
 			document.addEventListener( 'mousedown', handleClickOutside );
-			document.addEventListener( 'keydown', handleEscKey );
+			document.addEventListener( 'keydown', handleKeyDown );
 		}
 
 		// Cleanup listener when component unmounts or modal closes
 		return () => {
 			document.removeEventListener( 'mousedown', handleClickOutside );
-			document.removeEventListener( 'keydown', handleEscKey );
+			document.removeEventListener( 'keydown', handleKeyDown );
 		};
 	}, [ open, closeModal ] );
 
@@ -56,16 +130,21 @@ export const Modal = ( { modalData, closeModal, children } ) => {
 				<div
 					className="tasty-framework-modal-container"
 					ref={ modalRef }
+					role="dialog"
+					aria-modal="true"
+					aria-labelledby={ titleId }
+					tabIndex={ -1 }
 				>
 					{ ! modalData.disableClosing && (
-						<a
-							href="#"
+						<button
+							type="button"
 							className="tasty-hide-modal tasty-framework-close-modal tasty-framework-modal-x"
+							aria-label={ __( 'Close', 'tasty' ) }
 							onClick={ handleXClick }
-						></a>
+						></button>
 					) }
 					<div className="tasty-framework-modal-header">
-						<h2>{ title }</h2>
+						<h2 id={ titleId }>{ title }</h2>
 						{ subtitle && (
 							<p className="tasty-framework-modal-header-subtitle">
 								{ subtitle }

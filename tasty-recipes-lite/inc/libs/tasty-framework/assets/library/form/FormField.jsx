@@ -3,6 +3,8 @@
 
 import classNames from 'classnames';
 
+export const getHelperId = ( id ) => ( id ? `${ id }-helper` : undefined );
+
 export const FormField = ( {
 	id,
 	label,
@@ -26,7 +28,7 @@ export const FormField = ( {
 			</label>
 			<div className="tasty-form-field-input-wrapper">
 				{ children }
-				<p className="tasty-form-helper">
+				<p className="tasty-form-helper" id={ getHelperId( id ) }>
 					{ typeof helper === 'function' ? helper() : helper }
 				</p>
 			</div>

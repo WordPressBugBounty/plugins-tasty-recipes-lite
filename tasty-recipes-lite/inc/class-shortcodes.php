@@ -12,6 +12,7 @@ use Tasty_Recipes\Objects\Recipe;
 use Tasty_Recipes\Designs\Template;
 use Tasty\Framework\Utils\Url;
 use Tasty_Recipes\Assets;
+use WP_HTML_Tag_Processor;
 
 /**
  * Registers shortcodes used by the plugin.
@@ -24,6 +25,22 @@ class Shortcodes {
 	 * @var string
 	 */
 	const RECIPE_SHORTCODE = 'tasty-recipe';
+
+	/**
+	 * CSS properties that card customization attributes may set.
+	 *
+	 * @since 1.2.13
+	 *
+	 * @var string[]
+	 */
+	const CUSTOMIZATION_CSS_PROPERTIES = array(
+		'color',
+		'background',
+		'background-color',
+		'border-color',
+		'outline-color',
+		'text-transform',
+	);
 
 	/**
 	 * Template markups.
@@ -91,6 +108,82 @@ class Shortcodes {
 	}
 
 	/**
+	 * Add inline styles to elements with a customization attribute.
+	 *
+	 * @since 1.2.13
+	 *
+	 * @param string $output Card HTML.
+	 *
+	 * @return string
+	 */
+	private static function apply_customization_styles( $output ) {
+		$settings = Tasty_Recipes::get_filtered_customization_settings();
+
+		/**
+		 * Filters the CSS properties that card customization attributes may set.
+		 *
+		 * @since 1.2.13
+		 *
+		 * @param string[] $properties CSS property names.
+		 */
+		$properties = (array) apply_filters( 'tasty_recipes_customization_css_properties', self::CUSTOMIZATION_CSS_PROPERTIES );
+		$processor  = new WP_HTML_Tag_Processor( $output );
+
+		while ( $processor->next_tag() ) {
+			$options = $processor->get_attribute( 'data-tasty-recipes-customization' );
+			if ( ! is_string( $options ) || '' === $options ) {
+				continue;
+			}
+
+			$styles = self::get_customization_styles( $options, $settings, $properties );
+			if ( '' === $styles ) {
+				continue;
+			}
+
+			$existing = $processor->get_attribute( 'style' );
+			if ( is_string( $existing ) && '' !== trim( $existing ) ) {
+				$styles = rtrim( $existing, '; ' ) . '; ' . $styles;
+			}
+
+			$processor->set_attribute( 'style', $styles );
+		}
+
+		return $processor->get_updated_html();
+	}
+
+	/**
+	 * Build the inline styles for a customization attribute value.
+	 *
+	 * @since 1.2.13
+	 *
+	 * @param string   $options    Space-separated "setting-key.css-property" pairs.
+	 * @param array    $settings   Customization settings.
+	 * @param string[] $properties Allowed CSS property names.
+	 *
+	 * @return string
+	 */
+	private static function get_customization_styles( $options, $settings, $properties ) {
+		$important = tasty_recipes_is_print() ? '' : ' !important';
+		$styles    = array();
+
+		foreach ( explode( ' ', $options ) as $option ) {
+			if ( false === strpos( $option, '.' ) ) {
+				continue;
+			}
+
+			list( $key, $css_property ) = explode( '.', $option );
+			$key                        = str_replace( '-', '_', $key );
+			if ( empty( $settings[ $key ] ) || ! in_array( $css_property, $properties, true ) ) {
+				continue;
+			}
+
+			$styles[] = $css_property . ': ' . $settings[ $key ] . $important . ';';
+		}
+
+		return implode( ' ', $styles );
+	}
+
+	/**
 	 * Filters the recipe card output to enhance with any styling customizations.
 	 *
 	 * @param string $output  Existing card output.
@@ -102,52 +195,7 @@ class Shortcodes {
 		if ( false === stripos( $output, 'data-tasty-recipes-customization' ) ) {
 			return $output;
 		}
-		$settings = Tasty_Recipes::get_filtered_customization_settings();
-		$output   = preg_replace_callback(
-			'#<[a-z]+[^>]+data-tasty-recipes-customization=[\'"](?<options>[^\'"]+)[\'"][^>]*>#U',
-			function ( $matches ) use ( $settings ) {
-				$element = $matches[0];
-				$styles  = '';
-
-				$important = tasty_recipes_is_print() ? '' : ' !important';
-				foreach ( explode( ' ', $matches['options'] ) as $option ) {
-					if ( false !== stripos( $option, '.' ) ) {
-						list( $key, $css_property ) = explode( '.', $option );
-						if ( in_array( $css_property, array( 'innerHTML', 'innerText' ), true ) ) {
-							continue;
-						}
-						$key = str_replace( '-', '_', $key );
-						if ( ! empty( $settings[ $key ] ) ) {
-							$styles .= $css_property . ': ' . $settings[ $key ] . $important . '; ';
-						}
-					}
-				}
-				if ( empty( $styles ) ) {
-					return $element;
-				}
-
-				$styles = trim( $styles );
-				if ( preg_match( '#style=[\'"](?<existing>[^\'"]+)[\'"]#', $element, $inline_style ) ) {
-					$element = str_replace(
-						$inline_style[0],
-						str_replace(
-							$inline_style['existing'],
-							rtrim( $inline_style['existing'], '; ' ) . '; ' . $styles,
-							$inline_style[0]
-						),
-						$element
-					);
-				} else {
-					$element = str_replace(
-						' data-tasty-recipes-customization',
-						' style="' . esc_attr( $styles ) . '" data-tasty-recipes-customization',
-						$element
-					);
-				}
-				return $element;
-			},
-			$output
-		);
+		$output = self::apply_customization_styles( $output );
 
 		if ( 'frontend' === $context ) {
 			foreach ( array( 'footer-heading', 'footer-description' ) as $field ) {

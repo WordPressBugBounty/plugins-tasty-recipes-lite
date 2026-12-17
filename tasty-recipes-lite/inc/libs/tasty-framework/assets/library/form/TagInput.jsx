@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from '@wordpress/element';
-import { FormField } from './FormField';
+import { FormField, getHelperId } from './FormField';
 import { __, sprintf } from '@wordpress/i18n';
 
 export const TagInput = ( {
@@ -81,13 +81,6 @@ export const TagInput = ( {
 		}
 	};
 
-	const handleKeyPress = ( e ) => {
-		if ( e.key === 'Enter' || e.key === ' ' ) {
-			e.preventDefault();
-			handleContainerClick();
-		}
-	};
-
 	const handleBlur = () => {
 		if ( inputValue.trim() ) {
 			addTag( inputValue );
@@ -103,14 +96,12 @@ export const TagInput = ( {
 			variant={ variant }
 			{...props}
 		>
+			{ /* The inner input is keyboard reachable; the wrapper only forwards mouse clicks to it. */ }
+			{ /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */ }
 			<div
 				ref={ containerRef }
 				className="tasty-tag-input-container"
 				onClick={ handleContainerClick }
-				onKeyDown={ handleKeyPress }
-				role="textbox"
-				tabIndex={ disabled ? -1 : 0 }
-				aria-label={ label }
 				style={ { cursor: disabled ? 'not-allowed' : 'text' } }
 			>
 				<div className="tasty-tag-input-content">
@@ -143,6 +134,10 @@ export const TagInput = ( {
 					) ) }
 					<input
 						ref={ inputRef }
+						id={ id }
+						aria-describedby={
+							helper ? getHelperId( id ) : undefined
+						}
 						type="text"
 						value={ inputValue }
 						onChange={ handleInputChange }

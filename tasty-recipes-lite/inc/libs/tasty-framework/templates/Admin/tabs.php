@@ -26,6 +26,9 @@ if ( isset( $data['tasty_is_savable'] ) ) {
 			<a
 				class="tasty-nav-tab <?php echo esc_attr( $tasty_tab['active'] ? 'tasty-nav-tab-active' : '' ); ?>"
 				href="<?php echo esc_url( $tasty_tab['url'] ); ?>"
+				<?php if ( $tasty_tab['active'] ) { ?>
+					aria-current="page"
+				<?php } ?>
 			>
 				<?php
 				echo esc_html( $tasty_tab['title'] );

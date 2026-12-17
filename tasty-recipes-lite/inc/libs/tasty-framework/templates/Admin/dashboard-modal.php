@@ -9,13 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="tasty-framework-modal tasty-framework-dashboard-modal" id="tasty_framework_license_modal">
+<section class="tasty-framework-modal tasty-framework-dashboard-modal" id="tasty_framework_license_modal" role="dialog" aria-modal="true" aria-labelledby="tasty_framework_license_modal_title">
 	<div class="tasty-framework-modal-container">
-		<a href="#" class="tasty-framework-close-modal tasty-framework-modal-x"></a>
+		<button type="button" class="tasty-framework-close-modal tasty-framework-modal-x" aria-label="<?php esc_attr_e( 'Close', 'tasty-recipes-lite' ); ?>"></button>
 		<div class="tasty-framework-modal-loader" id="tasty_framework_modal_loader"></div>
 		<div id="tasty_framework_license_modal_form_page">
 			<div class="tasty-framework-modal-header">
-				<h2>
+				<h2 id="tasty_framework_license_modal_title">
 					<?php esc_html_e( 'Enter License Key', 'tasty-recipes-lite' ); ?>
 				</h2>
 			</div>
@@ -42,16 +42,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<input type="text" name="tasty_framework_license_key" id="tasty_framework_modal_license_key">
 					</div>
 					<div class="tasty-flex">
-						<a href="#" id="tasty_framework_activate_license">
+						<button type="button" id="tasty_framework_activate_license">
 							<?php esc_html_e( 'Activate License', 'tasty-recipes-lite' ); ?>
-						</a>
+						</button>
 					</div>
 				</div>
 			</div>
 		</div>
 		<div id="tasty_framework_license_modal_success_page" class="tasty-framework-modal-success-page">
 			<div class="tasty-framework-modal-header">
-				<h2>
+				<h2 id="tasty_framework_license_modal_success_title" tabindex="-1">
 					<?php esc_html_e( 'License Saved', 'tasty-recipes-lite' ); ?>
 				</h2>
 			</div>
@@ -77,18 +77,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="tasty-framework-spacer"></div>
 
 				<div class="tasty-flex" id="tasty_framework_modal_buttons">
-					<a href="#" id="tasty_framework_download_plugin" class="tasty-framework-modal-for-not-installed">
+					<button type="button" id="tasty_framework_download_plugin" class="tasty-framework-modal-for-not-installed" data-default-text="<?php esc_attr_e( 'Download Plugin', 'tasty-recipes-lite' ); ?>">
 						<?php esc_html_e( 'Download Plugin', 'tasty-recipes-lite' ); ?>
-					</a>
+					</button>
 
-					<a href="#" class="tasty-framework-modal-for-installed"
-					id="tasty_framework_activate_plugin">
+					<button type="button" class="tasty-framework-modal-for-installed" id="tasty_framework_activate_plugin">
 						<?php esc_html_e( 'Activate Plugin', 'tasty-recipes-lite' ); ?>
-					</a>
+					</button>
 
-					<a href="#" class="tasty-framework-close-modal tasty-framework-modal-for-active" id="tasty_framework_modal_close_button">
+					<button type="button" class="tasty-framework-close-modal tasty-framework-modal-for-active" id="tasty_framework_modal_close_button">
 						<?php esc_html_e( 'Close', 'tasty-recipes-lite' ); ?>
-					</a>
+					</button>
 				</div>
 			</div>
 

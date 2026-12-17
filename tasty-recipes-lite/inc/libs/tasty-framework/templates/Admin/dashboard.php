@@ -20,16 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</h2>
 					<?php if ( $data['show_add_license'] ) { ?>
 					<p>
-						<a href="#" class="tasty-framework-licensing-header-add">
+						<button type="button" class="tasty-framework-licensing-header-add" aria-haspopup="dialog" aria-controls="tasty_framework_license_modal">
 							<?php esc_html_e( 'Enter License Key', 'tasty-recipes-lite' ); ?>
-						</a>
+						</button>
 					</p>
 					<?php } ?>
 				</div>
 				<?php if ( ! empty( $data['plugins'] ) ) { ?>
 				<div class="tasty-framework-licensing-rows">
 
-					<?php foreach ( $data['plugins'] as $tasty_plugin ) { ?>
+					<?php foreach ( $data['plugins'] as $tasty_plugin_index => $tasty_plugin ) { ?>
 					<div class="tasty-framework-licensing-row">
 						<div class="tasty-framework-licensing-row-container tasty-flex">
 							<div>
@@ -84,9 +84,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<?php } ?>
 
 							<?php if ( ! empty( $tasty_plugin['actions'] ) ) { ?>
+								<?php $tasty_actions_list_id = 'tasty_framework_licensing_row_actions_' . $tasty_plugin_index; ?>
 								<div class="tasty-framework-licensing-row-actions">
-									<a href="#" class="tasty-framework-licensing-row-actions-trigger"></a>
-									<ul class="tasty-framework-licensing-row-actions-list">
+									<button
+										type="button"
+										class="tasty-framework-licensing-row-actions-trigger"
+										aria-expanded="false"
+										aria-controls="<?php echo esc_attr( $tasty_actions_list_id ); ?>"
+										aria-label="<?php echo esc_attr( sprintf( /* translators: %s: plugin name. */ __( 'More actions for %s', 'tasty-recipes-lite' ), $tasty_plugin['name'] ) ); ?>"
+									></button>
+									<ul class="tasty-framework-licensing-row-actions-list" id="<?php echo esc_attr( $tasty_actions_list_id ); ?>">
 										<?php foreach ( $tasty_plugin['actions'] as $tasty_plugin_action ) { ?>
 											<li>
 												<a href="<?php echo esc_url( $tasty_plugin_action['link'] ); ?>"
